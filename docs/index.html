@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OxiTide — Hi-Res TIDAL player for Linux, macOS and Windows</title>
-<meta name="description" content="OxiTide is a native, high-resolution TIDAL player for Linux, macOS and Windows. Bit-perfect FLAC playback straight to your DAC, USB Rawlink, gapless, lyrics and a spectrum visualizer, and your own music folders (FLAC, APE, CUE) on Linux and Windows. Free to use, written in Rust.">
+<meta name="description" content="Native Hi-Res TIDAL player for Linux, macOS and Windows. Bit-perfect FLAC to your DAC, USB Rawlink and BT Rawlink (LDAC, aptX HD) on Linux, local FLAC and APE. Free.">
 <link rel="canonical" href="https://oxitide.com/">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
@@ -32,6 +32,14 @@
   "applicationSubCategory": "Music player",
   "operatingSystem": "Linux, macOS, Windows",
   "description": "High-resolution TIDAL player for Linux, macOS and Windows. Bit-perfect FLAC playback straight to your DAC, plus local music folders on Linux and Windows, written in Rust.",
+  "featureList": [
+    "Bit-perfect output: exclusive ALSA, CoreAudio hog mode, WASAPI exclusive",
+    "USB Rawlink: direct USB DAC output on Linux",
+    "BT Rawlink: LDAC, aptX HD, aptX, AAC, Opus and SBC Bluetooth output on Linux",
+    "Hi-Res FLAC streaming from TIDAL, gapless",
+    "Local music folders: FLAC, APE, WAV, AIFF, ALAC, MP3, CUE sheets",
+    "Synced lyrics, spectrum visualizer, DSP chain"
+  ],
   "url": "https://oxitide.com/",
   "downloadUrl": "https://github.com/yelanxin/OxiTide/releases/latest",
   "image": "https://oxitide.com/assets/og-banner.jpg",
@@ -189,10 +197,11 @@
       <h2>Features: bit-perfect TIDAL playback</h2>
       <div class="grid">
         <div class="card"><h3>Bit-perfect output</h3><p>Untouched PCM from TIDAL to your DAC. Exclusive ALSA on Linux, CoreAudio hog mode on macOS, WASAPI exclusive on Windows.</p></div>
-        <div class="card"><h3>USB Rawlink</h3><p>Direct USB audio transport on Linux that bypasses the OS mixer entirely and drives the DAC at the track's own rate and bit depth.</p></div>
+        <div class="card"><h3>USB Rawlink</h3><p>Direct USB audio transport on Linux that bypasses the OS mixer entirely and drives the DAC at the track's own rate and bit depth. <a href="usb-rawlink.html">How it works</a></p></div>
+        <div class="card"><h3>BT Rawlink</h3><p>Bluetooth headphones on Linux driven by the player itself: its own LDAC, aptX HD, aptX, AAC, Opus or SBC encoder at each track's sample rate, no system mixer, hardware volume. <a href="bt-rawlink.html">How it works</a></p></div>
         <div class="card"><h3>Hi-Res and FLAC</h3><p>Streams TIDAL's Hi-Res FLAC catalogue with gapless playback and a play bar that shows the format actually reaching the DAC.</p></div>
         <div class="card"><h3>Native and fast</h3><p>One self-contained Rust binary with a native front-end per platform: GTK4 and libadwaita, SwiftUI, WinUI 3. Instant startup, low memory, no Electron.</p></div>
-        <div class="card"><h3>Your library and your files</h3><p>TIDAL albums, artists, mixes and playlists with search, history and editorial pages. On Linux and Windows, your own music folders too: FLAC, APE, WAV, MP3 and more, CUE sheets included, bit-perfect through the same engine, no subscription needed.</p></div>
+        <div class="card"><h3>Your library and your files</h3><p>TIDAL albums, artists, mixes and playlists with search, history and editorial pages. On Linux and Windows, your own music folders too: FLAC, APE, WAV, MP3 and more, CUE sheets included, bit-perfect through the same engine, no subscription needed. On Linux, Copy Link shares any TIDAL track, album, artist, playlist or mix.</p></div>
         <div class="card"><h3>Extras</h3><p>Spectrum visualizer, level meter, synced lyrics, a DSP chain, MPRIS and media keys, tray icon and scrobbling on Linux.</p></div>
       </div>
     </div>
@@ -270,6 +279,16 @@ Invoke-WebRequest https://github.com/yelanxin/oxitide-tidal-plugin/releases/late
         <summary>Which DACs work with USB Rawlink?</summary>
         <p>Any USB Audio Class 2 DAC. On Linux the package installs a udev rule and a polkit action so the app can claim the device; the first use asks for authorization. Inside Flatpak and Snap the app shows the one-line command to install that rule.</p>
       </details>
+      <details>
+        <summary>Can I use Bluetooth headphones with LDAC or aptX HD on Linux?</summary>
+        <p>Yes. On Linux, the BT Rawlink output driver lets OxiTide hold the headphones itself and encode with LDAC, aptX HD, aptX, AAC, Opus, SBC-XQ or SBC at each track's own sample rate, skipping the system mixer and its resampling. It is still lossy, as all Bluetooth audio is. See <a href="bt-rawlink.html">BT Rawlink</a> for requirements.</p>
+      </details>
+    </div>
+  </section>
+  <section id="android">
+    <div class="wrap">
+      <h2>On Android: Lydex</h2>
+      <p class="muted">Lydex is a bit-perfect music player for Android from the same developer, with its own exclusive USB DAC driver, native DSD and DoP, and FLAC, APE and WAV playback. <a href="https://lydexplayer.app/">lydexplayer.app</a> · <a href="https://play.google.com/store/apps/details?id=app.lydexplayer">Google Play</a></p>
     </div>
   </section>
 </main>
@@ -282,6 +301,9 @@ Invoke-WebRequest https://github.com/yelanxin/oxitide-tidal-plugin/releases/late
       <a href="https://snapcraft.io/oxitide">Snap Store</a>
       <a href="https://flatpak.oxitide.com/">Flatpak repository</a>
       <a href="https://aur.archlinux.org/packages/oxitide-bin">AUR</a>
+      <a href="usb-rawlink.html">USB Rawlink</a>
+      <a href="bt-rawlink.html">BT Rawlink</a>
+      <a href="https://lydexplayer.app/">Lydex for Android</a>
       <a href="https://github.com/sponsors/yelanxin">Sponsor</a>
       <a href="privacy.html">Privacy</a>
     </div>
